@@ -1,0 +1,16 @@
+package org.bank.util;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class JdbcConnections {
+	
+	public static Connection forMySqlDatabaseConnection() throws ClassNotFoundException, SQLException
+	{
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		return DriverManager.getConnection("jdbc:mysql://localhost:3306"
+				+ "/m16_bank_management_system?user=root&password=root");
+	}
+
+}
